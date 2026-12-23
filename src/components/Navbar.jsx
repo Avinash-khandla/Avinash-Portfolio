@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { href: '#contact', label: 'Contact' },
 ];
 
-export default function Navbar({ onOpenResume }) {
+export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -30,14 +30,14 @@ export default function Navbar({ onOpenResume }) {
         </nav>
 
         <div className="nav-actions">
-          <button
-            type="button"
+          <a
+            href={PROFILE.resumePath}
+            download="Avinash_Khandla_Resume.pdf"
             className="btn btn-secondary btn-sm btn-resume-desktop"
-            onClick={onOpenResume}
           >
             <FileDown size={15} />
             <span>Resume</span>
-          </button>
+          </a>
 
           <button
             type="button"
@@ -63,18 +63,16 @@ export default function Navbar({ onOpenResume }) {
               {item.label}
             </a>
           ))}
-          <button
-            type="button"
+          <a
+            href={PROFILE.resumePath}
+            download="Avinash_Khandla_Resume.pdf"
             className="btn btn-secondary btn-sm"
             style={{ width: 'fit-content' }}
-            onClick={() => {
-              setMenuOpen(false);
-              onOpenResume();
-            }}
+            onClick={() => setMenuOpen(false)}
           >
             <FileDown size={15} />
             <span>Download Resume</span>
-          </button>
+          </a>
         </nav>
       )}
     </header>

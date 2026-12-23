@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Mail, Github, Linkedin, FileDown, Copy, Check, ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData.js';
 
-export default function ContactSection({ onOpenResume }) {
+export default function ContactSection() {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -103,12 +103,26 @@ export default function ContactSection({ onOpenResume }) {
             </div>
 
             <div>
-              <button type="button" className="btn btn-primary" style={{ width: '100%' }} onClick={onOpenResume}>
-                <FileDown size={16} />
-                <span>Download Resume</span>
-              </button>
-              <div style={{ marginTop: '0.55rem', fontSize: '0.76rem', color: 'var(--text-muted)', textAlign: 'center' }}>
-                Resume PDF placeholder — attach final PDF in <code>public/Avinash_Khandla_Resume.pdf</code>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                <a
+                  href={PROFILE.resumePath}
+                  download="Avinash_Khandla_Resume.pdf"
+                  className="btn btn-primary"
+                  style={{ width: '100%' }}
+                >
+                  <FileDown size={16} />
+                  <span>Download Resume (PDF)</span>
+                </a>
+                <a
+                  href={PROFILE.resumePath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm"
+                  style={{ width: '100%' }}
+                >
+                  <ArrowUpRight size={15} />
+                  <span>View Resume in Browser</span>
+                </a>
               </div>
             </div>
           </aside>

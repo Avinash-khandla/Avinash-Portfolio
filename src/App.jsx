@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Navbar from './components/Navbar.jsx';
 import HeroSection from './components/HeroSection.jsx';
 import AboutSection from './components/AboutSection.jsx';
@@ -6,12 +6,9 @@ import SkillsSection from './components/SkillsSection.jsx';
 import ProjectsSection from './components/ProjectsSection.jsx';
 import EducationSection from './components/EducationSection.jsx';
 import ContactSection from './components/ContactSection.jsx';
-import ResumeModal from './components/ResumeModal.jsx';
 import { PROFILE } from './data/portfolioData.js';
 
 export default function App() {
-  const [resumeOpen, setResumeOpen] = useState(false);
-
   useEffect(() => {
     const sections = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
@@ -39,7 +36,7 @@ export default function App() {
     <>
       <div className="page-backdrop" aria-hidden="true" />
       <div className="site-wrapper">
-        <Navbar onOpenResume={() => setResumeOpen(true)} />
+        <Navbar />
 
         <main>
           <HeroSection />
@@ -47,7 +44,7 @@ export default function App() {
           <SkillsSection />
           <ProjectsSection />
           <EducationSection />
-          <ContactSection onOpenResume={() => setResumeOpen(true)} />
+          <ContactSection />
         </main>
 
         <footer className="footer">
@@ -61,8 +58,6 @@ export default function App() {
           </div>
         </footer>
       </div>
-
-      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </>
   );
 }
